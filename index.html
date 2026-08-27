@@ -44,6 +44,13 @@ body {
 .qq-group { display: inline-block; background: #f0f7f0; border: 1px solid #d0e5d0; border-radius: 6px; padding: 8px 16px; margin: 6px 8px 6px 0; font-size: 15px; }
 .qq-group b { color: #1a7a3a; }
 .footer { text-align: center; color: #888; font-size: 13px; margin-top: 30px; }
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; justify-content: center; align-items: center; }
+.modal-overlay.show { display: flex; }
+.modal-box { background: #fff; border-radius: 12px; padding: 30px; max-width: 400px; text-align: center; }
+.modal-box p { font-size: 17px; color: #333; margin-bottom: 20px; }
+.modal-box img { width: 300px; height: auto; border: 1px solid #ddd; border-radius: 8px; }
+.modal-close { margin-top: 20px; background: #1a7a3a; color: #fff; font-size: 16px; padding: 8px 28px; border: none; border-radius: 8px; cursor: pointer; }
+.modal-close:hover { background: #145c2a; }
 </style>
 </head>
 <body>
@@ -69,6 +76,8 @@ body {
   <div class="card">
     <h2>购买续期</h2>
     <p>新用户注册即送 3 天体验会员，到期后可购买周卡月卡季卡年卡</p>
+    <button class="btn taobao" onclick="document.getElementById('wxModal').classList.add('show')">微信付款</button>
+    <button class="btn taobao" onclick="document.getElementById('aliModal').classList.add('show')">支付宝付款</button>
     <a class="btn taobao" href="https://shop101671282.taobao.com/">淘宝购买续期卡</a>
   </div>
 
@@ -84,6 +93,24 @@ body {
 
   <div class="footer">
     <p>985租号盒子 &copy; 2023-2026 &nbsp;|&nbsp; </p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="wxModal">
+  <div class="modal-box">
+    <p style="color:#e02020; font-size:20px; font-weight:bold;">付款后微信找 liangwang0909 要激活码</p>
+    <img src="wx-pay.png" alt="微信付款二维码">
+    <br>
+    <button class="modal-close" onclick="document.getElementById('wxModal').classList.remove('show')">关闭</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="aliModal">
+  <div class="modal-box">
+    <p style="color:#e02020; font-size:20px; font-weight:bold;">付款后微信找 liangwang0909 要激活码</p>
+    <img src="ali-pay.jpg" alt="支付宝付款二维码">
+    <br>
+    <button class="modal-close" onclick="document.getElementById('aliModal').classList.remove('show')">关闭</button>
   </div>
 </div>
 </body>
